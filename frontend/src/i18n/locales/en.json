@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Home",
-    "about": "About us",
+    "about": "The luthier",
     "workshop": "The workshop",
     "instruments": "Models",
     "artists": "Artists",
@@ -10,9 +10,7 @@
     "contact": "Contact"
   },
   "hero": {
-    "ctaInstruments": "Discover our instruments",
-    "ctaWhatsapp": "Chat on WhatsApp",
-    "scroll": "Keep exploring"
+    "ctaWhatsapp": "Chat on WhatsApp"
   },
   "common": {
     "loading": "Loading…",
@@ -23,7 +21,8 @@
     "handmade": "Handmade instruments",
     "consult": "Enquire",
     "backToTop": "Back to top",
-    "all": "All"
+    "all": "All",
+    "menu": "Open menu"
   },
   "instruments": {
     "title": "Models",
@@ -35,7 +34,11 @@
     "materials": "Materials",
     "specifications": "Specifications",
     "consultWhatsapp": "Enquire on WhatsApp",
-    "watchVideo": "Watch video"
+    "watchVideo": "Watch video",
+    "back": "Back to models",
+    "notFound": "We couldn't find this instrument.",
+    "photo": "View photo {{number}}",
+    "consultMessage": "Hello, I would like to enquire about {{name}}."
   },
   "artists": {
     "title": "Our artists",
@@ -68,7 +71,6 @@
       "inquiryType": "Inquiry type",
       "subject": "Subject",
       "message": "Message",
-      "consent": "I agree that MarzTone may use my data to reply to this inquiry.",
       "submit": "Send message",
       "sending": "Sending…",
       "success": "Thank you! Your message was sent successfully.",
@@ -84,8 +86,7 @@
     "info": {
       "email": "Email",
       "phone": "Phone",
-      "address": "Address",
-      "hours": "Opening hours"
+      "address": "Address"
     }
   },
   "footer": {
@@ -95,13 +96,11 @@
   "validation": {
     "required": "This field is required",
     "email": "Enter a valid email",
-    "minMessage": "The message is too short",
-    "consent": "You must accept the consent"
+    "minMessage": "The message is too short"
   },
   "theme": {
     "light": "Light",
     "dark": "Dark",
-    "system": "System",
     "toggle": "Toggle theme"
   },
   "language": {

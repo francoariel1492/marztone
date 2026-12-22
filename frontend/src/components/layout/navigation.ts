@@ -4,9 +4,9 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'workshop', labelKey: 'nav.workshop' },
   { id: 'instruments', labelKey: 'nav.instruments' },
-  { id: 'artists', labelKey: 'nav.artists' },
+  { id: 'about', labelKey: 'nav.about' },
+  { id: 'workshop', labelKey: 'nav.workshop' },
   { id: 'contact', labelKey: 'nav.contact' },
 ];
 

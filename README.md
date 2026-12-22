@@ -170,6 +170,10 @@ el **panel de administración**:
 - Instagram, YouTube, Spotify
 - Instrumentos, artistas y testimonios reales
 
+Cada instrumento publicado tiene una página en `/instrumentos/<slug>`. Desde el panel se pueden
+cargar su galería, materiales y especificaciones; usá este último campo para detallar cuerpo,
+mástil, electrónica, hardware, dimensiones y opciones disponibles según corresponda.
+
 ---
 
 ## 🎨 Identidad de marca

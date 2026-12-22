@@ -21,7 +21,7 @@ export function ImageGallery({ images }: { images: GalleryImage[] }) {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: i * 0.04 }}
             onClick={() => setOpenIndex(i)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-wood-500/15 dark:border-copper-400/15"
+            className="group relative aspect-[4/3] overflow-hidden"
             aria-label={image.alt}
           >
             <img

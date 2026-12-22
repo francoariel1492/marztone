@@ -22,7 +22,7 @@ export function ContactForm() {
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { inquiryType: 'general', consent: undefined, website: '' },
+    defaultValues: { inquiryType: 'general', website: '' },
   });
 
   const mutation = useMutation({
@@ -118,19 +118,6 @@ export function ContactForm() {
         />
         {err('message') && <p className="mt-1 text-xs text-red-600">{err('message')}</p>}
       </div>
-
-      <div className="flex items-start gap-2">
-        <input
-          id="consent"
-          type="checkbox"
-          className="mt-1 h-4 w-4 accent-copper-500"
-          {...register('consent')}
-        />
-        <label htmlFor="consent" className="text-sm text-wood-600 dark:text-cream-200/70">
-          {t('contact.form.consent')}
-        </label>
-      </div>
-      {err('consent') && <p className="text-xs text-red-600">{err('consent')}</p>}
 
       <button type="submit" className="btn-primary w-full" disabled={mutation.isPending}>
         {mutation.isPending ? t('contact.form.sending') : t('contact.form.submit')}

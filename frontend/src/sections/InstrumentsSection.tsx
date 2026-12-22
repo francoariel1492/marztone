@@ -1,19 +1,17 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Instrument, PageSection, SiteSettings } from '@/types';
+import type { PageSection } from '@/types';
 import { useCategories, useInstruments } from '@/hooks/usePublicContent';
 import { useLocalizedContent } from '@/hooks/useLocalizedContent';
 import { SectionTitle } from '@/components/common/SectionTitle';
 import { SectionShell } from '@/components/common/SectionShell';
 import { EmptyState, ErrorState, LoadingSpinner } from '@/components/common/States';
 import { InstrumentCard } from '@/components/cards/InstrumentCard';
-import { InstrumentModal } from '@/components/cards/InstrumentModal';
 
-export function InstrumentsSection({ section, settings }: { section?: PageSection; settings?: SiteSettings }) {
+export function InstrumentsSection({ section }: { section?: PageSection }) {
   const { t } = useTranslation();
   const { pick } = useLocalizedContent();
   const [category, setCategory] = useState<string>('all');
-  const [selected, setSelected] = useState<Instrument | null>(null);
 
   const { data: categories } = useCategories();
   const { data, isLoading, isError } = useInstruments(category);
@@ -29,7 +27,7 @@ export function InstrumentsSection({ section, settings }: { section?: PageSectio
             onDark={onDark}
           />
 
-          <div className="mb-10 flex flex-wrap justify-center gap-2">
+          <div className="mb-10 flex flex-wrap gap-2">
             <FilterButton active={category === 'all'} onClick={() => setCategory('all')}>
               {t('common.all')}
             </FilterButton>
@@ -51,20 +49,13 @@ export function InstrumentsSection({ section, settings }: { section?: PageSectio
           ) : data && data.data.length ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {data.data.map((instrument) => (
-                <InstrumentCard key={instrument.id} instrument={instrument} onOpen={setSelected} />
+                <InstrumentCard key={instrument.id} instrument={instrument} />
               ))}
             </div>
           ) : (
             <EmptyState />
           )}
 
-          {selected && (
-            <InstrumentModal
-              instrument={selected}
-              settings={settings}
-              onClose={() => setSelected(null)}
-            />
-          )}
         </>
       )}
     </SectionShell>
@@ -84,10 +75,10 @@ function FilterButton({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+      className={`border-b px-1 py-2 text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
         active
-          ? 'bg-wood-800 text-cream-100 dark:bg-copper-500 dark:text-charcoal-950'
-          : 'border border-wood-500/25 text-wood-700 hover:bg-wood-500/10 dark:border-copper-400/25 dark:text-cream-200'
+          ? 'border-copper-500 text-wood-900 dark:text-cream-100'
+          : 'border-transparent text-wood-700 hover:text-copper-500 dark:text-cream-200'
       }`}
     >
       {children}

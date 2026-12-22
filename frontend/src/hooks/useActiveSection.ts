@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { NAV_ITEMS } from '@/components/layout/navigation';
+import type { PageSection } from '@/types';
 
 /** Observa qué sección está visible para resaltar el menú. */
-export function useActiveSection(): string {
+export function useActiveSection(sections?: PageSection[]): string {
   const [active, setActive] = useState<string>('hero');
 
   useEffect(() => {
@@ -21,7 +22,7 @@ export function useActiveSection(): string {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [sections]);
 
   return active;
 }

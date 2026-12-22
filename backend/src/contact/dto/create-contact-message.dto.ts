@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsEmail,
+  IsBoolean,
   IsEnum,
   IsNotEmpty,
   IsOptional,
@@ -22,7 +23,8 @@ export class CreateContactMessageDto {
   // Honeypot invisible: si viene con valor, es spam.
   @ApiPropertyOptional() @IsOptional() @IsString() website?: string;
 
-  @ApiProperty({ description: 'Consentimiento del usuario' })
-  @IsNotEmpty()
-  consent!: boolean;
+  @ApiPropertyOptional({ deprecated: true })
+  @IsOptional()
+  @IsBoolean()
+  consent?: boolean;
 }

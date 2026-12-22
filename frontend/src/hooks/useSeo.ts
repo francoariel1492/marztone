@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { SiteSettings } from '@/types';
+import type { Instrument, SiteSettings } from '@/types';
 import { useLocalizedContent } from '@/hooks/useLocalizedContent';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string): void {
@@ -13,20 +13,25 @@ function setMeta(attr: 'name' | 'property', key: string, content: string): void 
 }
 
 /** Actualiza title, meta description, Open Graph y JSON-LD según idioma y settings. */
-export function useSeo(settings?: SiteSettings): void {
+export function useSeo(settings?: SiteSettings, instrument?: Instrument): void {
   const { isEn } = useLocalizedContent();
 
   useEffect(() => {
     if (!settings) return;
-    const title = isEn ? settings.seoTitleEn : settings.seoTitleEs;
-    const description = isEn ? settings.seoDescriptionEn : settings.seoDescriptionEs;
+    const title = instrument
+      ? `${isEn ? instrument.nameEn : instrument.nameEs} | MarzTone`
+      : isEn ? settings.seoTitleEn : settings.seoTitleEs;
+    const description = instrument
+      ? (isEn ? instrument.descriptionEn : instrument.descriptionEs)
+      : isEn ? settings.seoDescriptionEn : settings.seoDescriptionEs;
 
     document.title = title;
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:type', 'website');
-    if (settings.ogImageUrl) setMeta('property', 'og:image', settings.ogImageUrl);
+    const image = instrument?.mainImageUrl || settings.ogImageUrl;
+    if (image) setMeta('property', 'og:image', image);
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
@@ -52,5 +57,6 @@ export function useSeo(settings?: SiteSettings): void {
       image: settings.ogImageUrl ?? undefined,
       sameAs: [settings.instagramUrl, settings.youtubeUrl, settings.spotifyUrl].filter(Boolean),
     });
-  }, [settings, isEn]);
+    document.documentElement.lang = isEn ? 'en' : 'es';
+  }, [settings, instrument, isEn]);
 }

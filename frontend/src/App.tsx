@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/store/theme';
 import { AuthProvider } from '@/features/auth/AuthContext';
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute';
 import { LandingPage } from '@/pages/public/LandingPage';
+import { InstrumentPage } from '@/pages/public/InstrumentPage';
 import { LoadingSpinner } from '@/components/common/States';
 
 // Carga diferida del panel de administración (code splitting)
@@ -69,6 +70,7 @@ export function App() {
             >
               <Routes>
                 <Route path="/" element={<LandingPage />} />
+                <Route path="/instrumentos/:slug" element={<InstrumentPage />} />
                 <Route path="/admin/login" element={<LoginPage />} />
                 <Route
                   path="/admin"

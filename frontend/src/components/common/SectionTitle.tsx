@@ -15,11 +15,11 @@ export function SectionTitle({ eyebrow, title, subtitle, center = true, onDark =
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.5 }}
-      className={`mb-12 ${center ? 'text-center' : ''}`}
+      className={`mb-10 ${center ? 'text-center' : ''}`}
     >
       {eyebrow && (
         <span
-          className={`mb-2 block text-sm font-semibold uppercase tracking-[0.2em] ${
+          className={`mb-4 block text-[10px] font-semibold uppercase tracking-[0.22em] ${
             onDark ? 'text-copper-400' : 'text-copper-500'
           }`}
         >
@@ -27,7 +27,7 @@ export function SectionTitle({ eyebrow, title, subtitle, center = true, onDark =
         </span>
       )}
       <h2
-        className={`text-3xl font-bold sm:text-4xl ${
+        className={`text-5xl font-medium leading-none tracking-tight sm:text-6xl ${
           onDark ? 'text-cream-100' : 'text-wood-900 dark:text-cream-100'
         }`}
       >
@@ -42,10 +42,6 @@ export function SectionTitle({ eyebrow, title, subtitle, center = true, onDark =
           {subtitle}
         </p>
       )}
-      <div
-        className={`mt-4 h-0.5 w-16 rounded-full bg-copper-500/70 ${center ? 'mx-auto' : ''}`}
-        aria-hidden
-      />
     </motion.div>
   );
 }

@@ -19,6 +19,13 @@ export const useInstruments = (category?: string) =>
     queryFn: () => publicApi.getInstruments({ category, limit: 50 }),
   });
 
+export const useInstrument = (slug: string) =>
+  useQuery({
+    queryKey: ['instrument', slug],
+    queryFn: () => publicApi.getInstrument(slug),
+    enabled: Boolean(slug),
+  });
+
 export const useArtists = () =>
   useQuery({ queryKey: ['artists'], queryFn: () => publicApi.getArtists({ limit: 50 }) });
 

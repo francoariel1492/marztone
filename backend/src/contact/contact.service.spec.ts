@@ -1,8 +1,9 @@
 import { Test } from '@nestjs/testing';
-import { BadRequestException } from '@nestjs/common';
 import { ContactService } from './contact.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
+import { validate } from 'class-validator';
+import { CreateContactMessageDto } from './dto/create-contact-message.dto';
 
 describe('ContactService', () => {
   let service: ContactService;
@@ -15,7 +16,6 @@ describe('ContactService', () => {
     inquiryType: 'general',
     subject: 'Hola',
     message: 'Mensaje de prueba largo',
-    consent: true,
   };
 
   beforeEach(async () => {
@@ -41,13 +41,9 @@ describe('ContactService', () => {
     expect(prisma.contactMessage.create).not.toHaveBeenCalled();
   });
 
-  it('rechaza si no hay consentimiento', async () => {
-    await expect(service.submit({ ...baseDto, consent: false })).rejects.toThrow(
-      BadRequestException,
-    );
-  });
-
-  it('guarda el mensaje y envía email', async () => {
+  it('guarda el mensaje sin casilla de consentimiento y envía email', async () => {
+    const dto = Object.assign(new CreateContactMessageDto(), baseDto);
+    expect(await validate(dto)).toEqual([]);
     const result = await service.submit(baseDto);
     expect(result).toEqual({ success: true });
     expect(prisma.contactMessage.create).toHaveBeenCalled();

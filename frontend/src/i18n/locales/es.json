@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Inicio",
-    "about": "Quiénes somos",
+    "about": "El luthier",
     "workshop": "El taller",
     "instruments": "Modelos",
     "artists": "Artistas",
@@ -10,9 +10,7 @@
     "contact": "Contacto"
   },
   "hero": {
-    "ctaInstruments": "Conocé nuestros instrumentos",
-    "ctaWhatsapp": "Hablemos por WhatsApp",
-    "scroll": "Seguí explorando"
+    "ctaWhatsapp": "Hablemos por WhatsApp"
   },
   "common": {
     "loading": "Cargando…",
@@ -23,7 +21,8 @@
     "handmade": "Instrumentos hechos a mano",
     "consult": "Consultar",
     "backToTop": "Volver arriba",
-    "all": "Todos"
+    "all": "Todos",
+    "menu": "Abrir menú"
   },
   "instruments": {
     "title": "Modelos",
@@ -35,7 +34,11 @@
     "materials": "Materiales",
     "specifications": "Especificaciones",
     "consultWhatsapp": "Consultar por WhatsApp",
-    "watchVideo": "Ver video"
+    "watchVideo": "Ver video",
+    "back": "Volver a los modelos",
+    "notFound": "No encontramos este instrumento.",
+    "photo": "Ver fotografía {{number}}",
+    "consultMessage": "Hola, me gustaría consultar por {{name}}."
   },
   "artists": {
     "title": "Nuestros artistas",
@@ -68,7 +71,6 @@
       "inquiryType": "Tipo de consulta",
       "subject": "Asunto",
       "message": "Mensaje",
-      "consent": "Acepto que MarzTone use mis datos para responder a esta consulta.",
       "submit": "Enviar mensaje",
       "sending": "Enviando…",
       "success": "¡Gracias! Tu mensaje fue enviado correctamente.",
@@ -84,8 +86,7 @@
     "info": {
       "email": "Email",
       "phone": "Teléfono",
-      "address": "Dirección",
-      "hours": "Horarios"
+      "address": "Dirección"
     }
   },
   "footer": {
@@ -95,13 +96,11 @@
   "validation": {
     "required": "Este campo es obligatorio",
     "email": "Ingresá un email válido",
-    "minMessage": "El mensaje es demasiado corto",
-    "consent": "Debés aceptar el consentimiento"
+    "minMessage": "El mensaje es demasiado corto"
   },
   "theme": {
     "light": "Claro",
     "dark": "Oscuro",
-    "system": "Sistema",
     "toggle": "Cambiar tema"
   },
   "language": {

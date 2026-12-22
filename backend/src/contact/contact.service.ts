@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { Language } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
@@ -18,10 +18,6 @@ export class ContactService {
     if (dto.website && dto.website.trim().length > 0) {
       return { success: true };
     }
-    if (!dto.consent) {
-      throw new BadRequestException('Debés aceptar el consentimiento para continuar');
-    }
-
     const message = await this.prisma.contactMessage.create({
       data: {
         name: dto.name,

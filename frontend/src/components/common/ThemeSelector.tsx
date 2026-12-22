@@ -1,11 +1,10 @@
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme, type ThemeMode } from '@/store/theme';
 
 const OPTIONS: { mode: ThemeMode; Icon: typeof Sun; key: string }[] = [
   { mode: 'light', Icon: Sun, key: 'theme.light' },
   { mode: 'dark', Icon: Moon, key: 'theme.dark' },
-  { mode: 'system', Icon: Monitor, key: 'theme.system' },
 ];
 
 export function ThemeSelector({ onDark = false }: { onDark?: boolean }) {

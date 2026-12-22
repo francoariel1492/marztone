@@ -5,7 +5,7 @@ import { useLocalizedContent } from '@/hooks/useLocalizedContent';
 import { SectionTitle } from '@/components/common/SectionTitle';
 import { SectionShell } from '@/components/common/SectionShell';
 import { ImageGallery } from '@/components/common/ImageGallery';
-import { EmptyState, LoadingSpinner } from '@/components/common/States';
+import { EmptyState, ErrorState, LoadingSpinner } from '@/components/common/States';
 
 const PROCESS_STEPS_ES = [
   'Diseño y asesoramiento',
@@ -27,7 +27,7 @@ const PROCESS_STEPS_EN = [
 ];
 
 export function WorkshopSection({ section }: { section?: PageSection }) {
-  const { data, isLoading } = useWorkshop();
+  const { data, isLoading, isError } = useWorkshop();
   const { pick, isEn } = useLocalizedContent();
   const { t } = useTranslation();
   const steps = isEn ? PROCESS_STEPS_EN : PROCESS_STEPS_ES;
@@ -47,23 +47,30 @@ export function WorkshopSection({ section }: { section?: PageSection }) {
             center={center}
             onDark={onDark}
           />
+          {section && pick(section, 'content') && (
+            <p className={`mx-auto mb-10 max-w-2xl text-center leading-relaxed ${onDark ? 'text-cream-100/80' : 'text-wood-700 dark:text-cream-200/80'}`}>
+              {pick(section, 'content') as string}
+            </p>
+          )}
 
-          <ol className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mb-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <li
                 key={step}
-                className="flex items-center gap-3 rounded-xl border border-wood-500/15 bg-cream-100 p-4 dark:border-copper-400/15 dark:bg-charcoal-800"
+                className="flex items-center gap-4 border-t border-wood-500/20 py-5 dark:border-cream-200/20"
               >
-                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-wood-800 text-sm font-semibold text-cream-100 dark:bg-copper-500 dark:text-charcoal-950">
-                  {i + 1}
+                <span className="font-display text-2xl text-copper-600 dark:text-copper-400">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="text-sm font-medium text-wood-800 dark:text-cream-100">{step}</span>
+                <span className={`text-sm font-medium ${onDark ? 'text-cream-100' : 'text-wood-800 dark:text-cream-100'}`}>{step}</span>
               </li>
             ))}
           </ol>
 
           {isLoading ? (
             <LoadingSpinner />
+          ) : isError ? (
+            <ErrorState />
           ) : images.length ? (
             <ImageGallery images={images} />
           ) : (

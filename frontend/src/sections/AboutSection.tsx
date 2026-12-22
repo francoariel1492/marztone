@@ -19,7 +19,7 @@ export function AboutSection({ section }: { section?: PageSection }) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.5 }}
-            className="overflow-hidden rounded-2xl shadow-soft"
+            className="overflow-hidden"
           >
             <img
               src={section.imageUrl as string}
@@ -63,7 +63,7 @@ export function AboutSection({ section }: { section?: PageSection }) {
 
         const cols = reverse ? [imageBlock, textBlock] : [textBlock, imageBlock];
         return (
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-24">
             {cols.map((block, i) => (
               <div key={i}>{block}</div>
             ))}

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { MapPin, Clock, Mail, Phone } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { MapPin, Mail, Phone } from 'lucide-react';
 import { Wordmark } from '@/components/common/Wordmark';
 import { SocialLinks } from '@/components/common/SocialLinks';
 import { NAV_ITEMS, scrollToSection } from './navigation';
@@ -10,6 +11,7 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
   const { t } = useTranslation();
   const { pick } = useLocalizedContent();
   const year = new Date().getFullYear();
+  const { pathname } = useLocation();
 
   return (
     <footer className="border-t border-wood-500/15 bg-cream-50 dark:border-copper-400/15 dark:bg-charcoal-900">
@@ -29,12 +31,13 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
           <ul className="space-y-2">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
-                <button
-                  onClick={() => scrollToSection(item.id)}
+                <Link
+                  to={`/#${item.id}`}
+                  onClick={() => { if (pathname === '/') scrollToSection(item.id); }}
                   className="text-sm text-wood-600 transition-colors hover:text-copper-500 dark:text-cream-200/70"
                 >
                   {t(item.labelKey)}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
@@ -59,10 +62,6 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
               <li className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 text-copper-500" aria-hidden />
                 <span>{pick(settings, 'address')}</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Clock size={16} className="mt-0.5 text-copper-500" aria-hidden />
-                <span>{pick(settings, 'openingHours')}</span>
               </li>
             </ul>
           )}

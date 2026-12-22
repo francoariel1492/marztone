@@ -13,6 +13,7 @@
     --accent-500: 193 127 63;
     --accent-600: 168 103 42;
   }
+
   html.dark {
     color-scheme: dark;
   }
@@ -71,5 +72,17 @@
   }
   .section-pad {
     @apply mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8;
+  }
+  .public-site .section-pad {
+    @apply px-6 py-24 sm:px-8 lg:py-32;
+  }
+  .public-site .public-page-top {
+    @apply pt-36 lg:pt-40;
+  }
+  .public-site .card {
+    @apply rounded-none shadow-none;
+  }
+  .public-site .input {
+    @apply rounded-none;
   }
 }

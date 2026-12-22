@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { MapPin, Clock, Mail, Phone } from 'lucide-react';
+import { MapPin, Mail, Phone } from 'lucide-react';
 import type { PageSection, SiteSettings } from '@/types';
 import { useLocalizedContent } from '@/hooks/useLocalizedContent';
 import { SectionTitle } from '@/components/common/SectionTitle';
@@ -44,9 +44,6 @@ export function ContactSection({ section, settings }: ContactSectionProps) {
                   </InfoRow>
                   <InfoRow Icon={MapPin} label={t('contact.info.address')}>
                     {pick(settings, 'address') as string}
-                  </InfoRow>
-                  <InfoRow Icon={Clock} label={t('contact.info.hours')}>
-                    {pick(settings, 'openingHours') as string}
                   </InfoRow>
                 </ul>
               )}

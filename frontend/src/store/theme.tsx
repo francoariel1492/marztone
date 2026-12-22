@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+export type ThemeMode = 'light' | 'dark';
 
 interface ThemeContextValue {
   mode: ThemeMode;
@@ -19,20 +19,20 @@ interface ThemeContextValue {
 const STORAGE_KEY = 'marztone-theme';
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-function resolveIsDark(mode: ThemeMode): boolean {
-  if (mode === 'dark') return true;
-  if (mode === 'light') return false;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+function initialMode(): ThemeMode {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored === 'system') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  return stored === 'dark' ? 'dark' : 'light';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [mode, setModeState] = useState<ThemeMode>(
-    () => (localStorage.getItem(STORAGE_KEY) as ThemeMode | null) ?? 'light',
-  );
-  const [isDark, setIsDark] = useState<boolean>(() => resolveIsDark(mode));
+  const [mode, setModeState] = useState<ThemeMode>(initialMode);
+  const [isDark, setIsDark] = useState<boolean>(() => mode === 'dark');
 
   const apply = useCallback((next: ThemeMode) => {
-    const dark = resolveIsDark(next);
+    const dark = next === 'dark';
     document.documentElement.classList.toggle('dark', dark);
     setIsDark(dark);
   }, []);
@@ -47,12 +47,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, mode);
     apply(mode);
-    if (mode !== 'system') return;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const listener = () => apply('system');
-    media.addEventListener('change', listener);
-    return () => media.removeEventListener('change', listener);
   }, [mode, apply]);
 
   const value = useMemo(() => ({ mode, isDark, setMode }), [mode, isDark, setMode]);
